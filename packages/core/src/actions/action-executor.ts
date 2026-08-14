@@ -342,11 +342,11 @@ export class ActionExecutor {
           trackId?: string;
         };
         const trackNames: Record<string, string> = {
-          video: "Video",
-          audio: "Audio",
-          image: "Image",
-          text: "Text",
-          graphics: "Graphics",
+          video: "视频",
+          audio: "音频",
+          image: "图片",
+          text: "文本",
+          graphics: "图形",
         };
         const trackCount =
           timeline.tracks.filter(

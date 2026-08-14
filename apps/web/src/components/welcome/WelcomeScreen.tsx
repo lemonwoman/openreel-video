@@ -32,29 +32,29 @@ const FORMAT_OPTIONS: FormatOption[] = [
   {
     id: "vertical",
     preset: "tiktok",
-    label: "Vertical",
-    description: "TikTok, Reels, Shorts",
+    label: "竖屏",
+    description: "抖音、视频号、小红书短视频",
     dimensions: "1080 × 1920",
     icon: Smartphone,
-    gradient: "from-violet-500/20 to-fuchsia-500/20",
+    gradient: "from-violet-500/20 to-cyan-500/10",
   },
   {
     id: "horizontal",
     preset: "youtube-video",
-    label: "Horizontal",
-    description: "YouTube, Vimeo, Web",
+    label: "横屏",
+    description: "B 站、YouTube、官网视频",
     dimensions: "1920 × 1080",
     icon: Monitor,
-    gradient: "from-blue-500/20 to-cyan-500/20",
+    gradient: "from-violet-500/20 to-sky-500/12",
   },
   {
     id: "square",
     preset: "instagram-post",
-    label: "Square",
-    description: "Instagram, Facebook",
+    label: "方形",
+    description: "朋友圈、信息流、电商封面",
     dimensions: "1080 × 1080",
     icon: Square,
-    gradient: "from-orange-500/20 to-rose-500/20",
+    gradient: "from-violet-500/20 to-fuchsia-500/14",
   },
 ];
 
@@ -150,7 +150,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
   const handleCreateProject = useCallback(
     (option: FormatOption) => {
       const preset = SOCIAL_MEDIA_PRESETS[option.preset];
-      createNewProject(`New ${option.label} Video`, {
+      createNewProject(`新建${option.label}视频`, {
         width: preset.width,
         height: preset.height,
         frameRate: preset.frameRate,
@@ -197,7 +197,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
 
   if (viewMode === "templates") {
     return (
-      <div className="fixed inset-0 z-50 bg-background flex flex-col">
+      <div className="absolute inset-0 z-50 bg-background flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-border">
           <Button
             variant="ghost"
@@ -205,9 +205,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
             onClick={() => setViewMode("home")}
           >
             <ArrowRight className="rotate-180" size={16} />
-            Back
+            返回
           </Button>
-          <h2 className="text-sm font-medium text-text-primary">Templates</h2>
+          <h2 className="text-sm font-medium text-text-primary">模板</h2>
           <div className="w-16" />
         </header>
         <div className="flex-1 overflow-y-auto p-6">
@@ -219,7 +219,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
 
   if (viewMode === "recent") {
     return (
-      <div className="fixed inset-0 z-50 bg-background flex flex-col">
+      <div className="absolute inset-0 z-50 bg-background flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-border">
           <Button
             variant="ghost"
@@ -227,10 +227,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
             onClick={() => setViewMode("home")}
           >
             <ArrowRight className="rotate-180" size={16} />
-            Back
+            返回
           </Button>
           <h2 className="text-sm font-medium text-text-primary">
-            Recent Projects
+            最近项目
           </h2>
           <div className="w-16" />
         </header>
@@ -242,9 +242,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-background overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,197,94,0.05),transparent_60%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(34,197,94,0.03),transparent_50%)]" />
+    <div className="absolute inset-0 z-50 bg-background overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(109,40,255,0.12),transparent_58%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(32,169,206,0.08),transparent_52%)]" />
 
       <div className="relative h-full flex flex-col items-center justify-center px-6">
         <div className="w-full max-w-3xl">
@@ -253,19 +253,19 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
               <div className="w-12 h-12 text-primary">
                 <OpenReelLogo className="w-full h-full" />
               </div>
-              <span className="text-xl font-semibold text-text-primary tracking-tight">
-                Open Reel Video
+              <span className="text-xl font-semibold text-text-primary">
+                Rosong Reel
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl font-bold text-text-primary tracking-tight mb-3">
-              From idea to export.
+            <h1 className="text-4xl sm:text-5xl font-bold text-text-primary mb-3">
+              从素材到成片。
             </h1>
             <p className="text-xl text-text-secondary mb-8">
-              In your browser.
+              浏览器内专业剪辑。
             </p>
             <p className="text-base text-text-muted max-w-md">
-              Pick a format and start creating. You can change this anytime.
+              选择画幅开始，后续会接入当前项目素材、分镜和粗剪时间线。
             </p>
           </div>
 
@@ -328,7 +328,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
                     transition-all duration-200
                   `}
                   >
-                    Start creating
+                    开始创作
                     <ArrowRight size={14} />
                   </div>
                 </button>
@@ -343,7 +343,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
               className="rounded-xl"
             >
               <Layers size={16} />
-              Browse templates
+              浏览模板
             </Button>
             <Button
               variant="outline"
@@ -351,7 +351,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
               className="rounded-xl"
             >
               <Clock size={16} />
-              Recent projects
+              最近项目
             </Button>
             <Button
               variant="outline"
@@ -359,7 +359,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
               className="rounded-xl"
             >
               <FolderOpen size={16} />
-              Open editor
+              进入剪辑器
             </Button>
           </div>
         </div>
@@ -375,18 +375,18 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ initialTab }) => {
               htmlFor="skip-welcome"
               className="text-xs text-text-muted cursor-pointer"
             >
-              Skip on startup
+              启动时跳过欢迎页
             </Label>
           </div>
 
           <span className="text-text-muted/30">·</span>
 
           <p className="text-xs text-text-muted/60">
-            Press{" "}
+            按{" "}
             <kbd className="px-1.5 py-0.5 bg-background-tertiary border border-border rounded text-text-muted font-mono text-[10px]">
               Esc
             </kbd>{" "}
-            to skip
+            跳过
           </p>
         </div>
       </div>

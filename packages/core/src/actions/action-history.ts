@@ -26,35 +26,47 @@ const ACTION_DESCRIPTIONS: Record<
   string,
   (params: Record<string, unknown>) => string
 > = {
-  "clip/add": () => "Add clip",
-  "clip/remove": () => "Delete clip",
-  "clip/move": () => "Move clip",
-  "clip/trim": () => "Trim clip",
-  "clip/split": () => "Split clip",
-  "clip/rippleDelete": () => "Ripple delete",
-  "clip/duplicate": () => "Duplicate clip",
-  "track/add": (params) => `Add ${params.trackType} track`,
-  "track/remove": () => "Remove track",
-  "effect/add": (params) => `Add ${params.effectType} effect`,
-  "effect/remove": () => "Remove effect",
-  "effect/update": () => "Update effect",
-  "transform/update": () => "Transform clip",
-  "keyframe/add": (params) => `Add ${params.property} keyframe`,
-  "keyframe/remove": () => "Remove keyframe",
-  "transition/add": (params) => `Add ${params.transitionType} transition`,
-  "transition/remove": () => "Remove transition",
-  "audio/setVolume": () => "Adjust volume",
-  "audio/setFade": () => "Adjust fade",
-  "subtitle/add": () => "Add subtitle",
-  "subtitle/remove": () => "Remove subtitle",
-  "project/rename": () => "Rename project",
-  "project/updateSettings": () => "Update settings",
-  "media/import": () => "Import media",
-  "media/delete": () => "Delete media",
-  "clip/closeGapBefore": () => "Close gap",
-  "track/consolidate": () => "Remove gaps",
-  "track/restorePositions": () => "Restore positions",
+  "clip/add": () => "添加片段",
+  "clip/remove": () => "删除片段",
+  "clip/move": () => "移动片段",
+  "clip/trim": () => "修剪片段",
+  "clip/split": () => "分割片段",
+  "clip/rippleDelete": () => "波纹删除",
+  "clip/duplicate": () => "复制片段",
+  "track/add": (params) => `添加${getTrackTypeLabel(String(params.trackType))}轨道`,
+  "track/remove": () => "删除轨道",
+  "effect/add": () => "添加特效",
+  "effect/remove": () => "删除特效",
+  "effect/update": () => "更新特效",
+  "transform/update": () => "调整片段变换",
+  "keyframe/add": () => "添加关键帧",
+  "keyframe/remove": () => "删除关键帧",
+  "transition/add": () => "添加转场",
+  "transition/remove": () => "删除转场",
+  "audio/setVolume": () => "调整音量",
+  "audio/setFade": () => "调整淡入淡出",
+  "subtitle/add": () => "添加字幕",
+  "subtitle/remove": () => "删除字幕",
+  "project/rename": () => "重命名项目",
+  "project/updateSettings": () => "更新项目设置",
+  "media/import": () => "导入素材",
+  "media/delete": () => "删除素材",
+  "clip/closeGapBefore": () => "关闭空隙",
+  "track/consolidate": () => "移除空隙",
+  "track/restorePositions": () => "恢复位置",
 };
+
+function getTrackTypeLabel(trackType: string): string {
+  return (
+    {
+      video: "视频",
+      audio: "音频",
+      image: "图片",
+      text: "文本",
+      graphics: "图形",
+    }[trackType] || trackType
+  );
+}
 
 function getActionDescription(action: Action): string {
   const descFn = ACTION_DESCRIPTIONS[action.type];
@@ -62,7 +74,7 @@ function getActionDescription(action: Action): string {
     return descFn(action.params as Record<string, unknown>);
   }
   const parts = action.type.split("/");
-  return `${parts[0]}: ${parts[1] || "action"}`;
+  return `${parts[0]}：${parts[1] || "操作"}`;
 }
 
 // Action types whose rapid repetition (slider drags, etc.) should be

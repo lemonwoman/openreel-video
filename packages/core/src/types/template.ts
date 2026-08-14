@@ -96,14 +96,14 @@ export const TEMPLATE_CATEGORIES: Array<{
   name: string;
   icon: string;
 }> = [
-  { id: "social-media", name: "Social Media", icon: "share" },
+  { id: "social-media", name: "社媒短视频", icon: "share" },
   { id: "youtube", name: "YouTube", icon: "youtube" },
   { id: "tiktok", name: "TikTok", icon: "smartphone" },
   { id: "instagram", name: "Instagram", icon: "instagram" },
-  { id: "business", name: "Business", icon: "briefcase" },
-  { id: "personal", name: "Personal", icon: "user" },
-  { id: "slideshow", name: "Slideshow", icon: "images" },
-  { id: "intro-outro", name: "Intro/Outro", icon: "play" },
-  { id: "lower-third", name: "Lower Third", icon: "subtitles" },
-  { id: "custom", name: "Custom", icon: "folder" },
+  { id: "business", name: "商务", icon: "briefcase" },
+  { id: "personal", name: "个人", icon: "user" },
+  { id: "slideshow", name: "幻灯片", icon: "images" },
+  { id: "intro-outro", name: "片头片尾", icon: "play" },
+  { id: "lower-third", name: "人物条", icon: "subtitles" },
+  { id: "custom", name: "自定义", icon: "folder" },
 ];

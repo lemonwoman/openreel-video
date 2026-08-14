@@ -37,22 +37,22 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
 };
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
-  tiktok: "from-pink-500 to-cyan-500",
-  "instagram-reels": "from-purple-500 to-pink-500",
-  "instagram-stories": "from-amber-500 to-pink-500",
-  "instagram-post": "from-purple-500 to-pink-500",
-  "youtube-shorts": "from-red-500 to-orange-500",
-  "youtube-video": "from-red-600 to-red-400",
-  facebook: "from-blue-600 to-blue-400",
-  twitter: "from-sky-500 to-blue-500",
-  linkedin: "from-blue-700 to-blue-500",
-  pinterest: "from-red-500 to-rose-400",
-  intro: "from-emerald-500 to-green-500",
-  outro: "from-green-500 to-emerald-500",
-  promo: "from-amber-500 to-orange-500",
-  "lower-third": "from-emerald-500 to-teal-500",
-  slideshow: "from-teal-500 to-cyan-500",
-  custom: "from-zinc-500 to-zinc-400",
+  tiktok: "from-violet-500 to-cyan-500",
+  "instagram-reels": "from-violet-500 to-fuchsia-500",
+  "instagram-stories": "from-violet-500 to-pink-500",
+  "instagram-post": "from-violet-500 to-fuchsia-500",
+  "youtube-shorts": "from-violet-600 to-cyan-500",
+  "youtube-video": "from-violet-600 to-blue-500",
+  facebook: "from-violet-600 to-blue-500",
+  twitter: "from-violet-500 to-sky-500",
+  linkedin: "from-violet-700 to-blue-500",
+  pinterest: "from-violet-500 to-rose-400",
+  intro: "from-violet-500 to-cyan-500",
+  outro: "from-violet-600 to-cyan-500",
+  promo: "from-violet-500 to-fuchsia-500",
+  "lower-third": "from-violet-500 to-cyan-500",
+  slideshow: "from-violet-500 to-cyan-500",
+  custom: "from-violet-500 to-zinc-500",
 };
 
 export const TemplateCard: React.FC<TemplateCardProps> = ({
@@ -66,7 +66,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
   const isVertical = preset && preset.height > preset.width;
   const Icon = CATEGORY_ICONS[category] || Square;
   const gradient =
-    CATEGORY_GRADIENTS[category] || "from-primary to-emerald-500";
+    CATEGORY_GRADIENTS[category] || "from-primary to-cyan-500";
 
   const formatDuration = (seconds: number): string => {
     if (seconds < 60) return `${seconds}s`;
@@ -121,9 +121,9 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
         )}
 
         {template.featured && (
-          <div className="absolute top-2 left-2 px-2 py-0.5 bg-amber-500 text-black text-[10px] font-semibold rounded-full flex items-center gap-1">
+          <div className="absolute top-2 left-2 px-2 py-0.5 bg-primary text-white text-[10px] font-semibold rounded-full flex items-center gap-1">
             <Star size={10} fill="currentColor" />
-            Featured
+            推荐
           </div>
         )}
 
@@ -146,7 +146,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
           </div>
           <div className="flex items-center gap-1.5 text-[11px] text-text-muted">
             <Layers size={11} />
-            <span>{template.placeholders.length} editable</span>
+            <span>{template.placeholders.length} 项可编辑</span>
           </div>
         </div>
 

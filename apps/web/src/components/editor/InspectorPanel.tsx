@@ -65,9 +65,9 @@ const Section = InspectorSection;
 
 const EmptyState: React.FC = () => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 text-center opacity-50">
-    <p className="text-sm text-text-secondary mb-2">No selection</p>
+    <p className="text-sm text-text-secondary mb-2">未选择内容</p>
     <p className="text-xs text-text-muted">
-      Select a clip to view its properties
+      选择一个片段后查看属性
     </p>
   </div>
 );

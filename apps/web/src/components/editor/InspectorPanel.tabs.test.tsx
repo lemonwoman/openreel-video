@@ -77,9 +77,9 @@ describe("InspectorPanel real tabs", () => {
     render(<InspectorPanel />);
     expect(screen.getByRole("tablist")).toBeInTheDocument();
     expect(
-      screen.getByRole("tab", { name: /Transform/ }),
+      screen.getByRole("tab", { name: /变换/ }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Audio/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /音频/ })).toBeInTheDocument();
   });
 
   it("switching tabs swaps the visible panel (real isolation)", () => {
@@ -95,7 +95,7 @@ describe("InspectorPanel real tabs", () => {
 
     expect(screen.getByText("Position X")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /Audio/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /音频/ }));
     expect(useUIStore.getState().inspectorActiveTab).toBe("audio");
     expect(screen.queryByText("Position X")).toBeNull();
   });
@@ -115,25 +115,25 @@ describe("InspectorPanel tab sets per clip type", () => {
   it("audio clip shows Audio + AI, no Speed or Transform", () => {
     seedClip({ mediaId: "media-audio", trackType: "audio" });
     render(<InspectorPanel />);
-    expect(screen.getByRole("tab", { name: /Audio/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /音频/ })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /AI/ })).toBeInTheDocument();
-    expect(screen.queryByRole("tab", { name: /Speed/ })).toBeNull();
-    expect(screen.queryByRole("tab", { name: /Transform/ })).toBeNull();
+    expect(screen.queryByRole("tab", { name: /速度/ })).toBeNull();
+    expect(screen.queryByRole("tab", { name: /变换/ })).toBeNull();
   });
 
   it("image clip shows Speed + Color, no Audio", () => {
     seedClip({ mediaId: "media-img", trackType: "image" });
     render(<InspectorPanel />);
-    expect(screen.getByRole("tab", { name: /Speed/ })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Color/ })).toBeInTheDocument();
-    expect(screen.queryByRole("tab", { name: /Audio/ })).toBeNull();
+    expect(screen.getByRole("tab", { name: /速度/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /颜色/ })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /音频/ })).toBeNull();
   });
 
   it("text clip shows Effects + Style, no AI", () => {
     seedClip({ mediaId: "text-1", trackType: "video" });
     render(<InspectorPanel />);
-    expect(screen.getByRole("tab", { name: /Effects/ })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Style/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /特效/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /样式/ })).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: /AI/ })).toBeNull();
   });
 });

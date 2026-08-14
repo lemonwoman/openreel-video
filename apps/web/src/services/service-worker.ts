@@ -61,8 +61,10 @@ class ServiceWorkerManager {
     }
 
     try {
-      const registration = await navigator.serviceWorker.register("/sw.js", {
-        scope: "/",
+      const baseUrl = import.meta.env.BASE_URL || "/";
+      const scopedBaseUrl = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+      const registration = await navigator.serviceWorker.register(`${scopedBaseUrl}sw.js`, {
+        scope: scopedBaseUrl,
       });
 
       this.registration = registration;

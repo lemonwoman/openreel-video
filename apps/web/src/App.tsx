@@ -9,8 +9,11 @@ import { SharePage } from "./pages/SharePage";
 import { useUIStore } from "./stores/ui-store";
 import { useProjectStore } from "./stores/project-store";
 import { useRouter } from "./hooks/use-router";
+import { useChineseUiLabels } from "./i18n/useChineseUiLabels";
 import { useProjectRecovery } from "./hooks/useProjectRecovery";
 import { useKieAIPoller } from "./hooks/useKieAIPoller";
+import { useRosongProjectBridge } from "./hooks/useRosongProjectBridge";
+import { RosongShell } from "./components/rosong/RosongShell";
 import { SOCIAL_MEDIA_PRESETS, type SocialMediaCategory } from "@openreel/core";
 import { TooltipProvider } from "@openreel/ui";
 
@@ -21,7 +24,7 @@ const EditorInterface = lazy(() =>
 );
 
 const LoadingSpinner: React.FC<{ message: string }> = ({ message }) => (
-  <div className="h-screen w-screen bg-background flex flex-col items-center justify-center">
+  <div className="h-full w-full bg-background flex flex-col items-center justify-center">
     <div className="w-10 h-10 border-2 border-primary border-t-transparent rounded-full animate-spin mb-3" />
     <p className="text-sm text-text-secondary">{message}</p>
   </div>
@@ -36,6 +39,8 @@ const PRESET_DIMENSIONS: Record<string, SocialMediaCategory> = {
 };
 
 function App() {
+  useChineseUiLabels();
+
   const { activeModal, closeModal, skipWelcomeScreen } = useUIStore();
   const { openModal: openSearchModal } = useUIStore();
   const createNewProject = useProjectStore((state) => state.createNewProject);
@@ -52,7 +57,7 @@ function App() {
     if (route === "new") {
       hasHandledInitialRoute.current = true;
 
-      let projectName = "New Project";
+      let projectName = "未命名视频项目";
       let width = 1920;
       let height = 1080;
       let frameRate = fps;
@@ -64,7 +69,7 @@ function App() {
           width = preset.width;
           height = preset.height;
           frameRate = preset.frameRate || fps;
-          projectName = `New ${presetKey.charAt(0).toUpperCase() + presetKey.slice(1).replace(/-/g, " ")} Project`;
+          projectName = "新建视频项目";
         }
       } else if (parsedDimensions) {
         width = parsedDimensions.width;
@@ -79,11 +84,11 @@ function App() {
 
         const aspectRatio = width / height;
         if (aspectRatio < 1) {
-          projectName = "New Vertical Video";
+          projectName = "新建竖屏视频";
         } else if (aspectRatio > 1) {
-          projectName = "New Horizontal Video";
+          projectName = "新建横屏视频";
         } else {
-          projectName = "New Square Video";
+          projectName = "新建方形视频";
         }
       }
 
@@ -131,38 +136,55 @@ function App() {
         ? "recent"
         : undefined;
   const isSharePage = route === "share" && params.shareId;
+  const projectId =
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("projectId") || undefined
+      : undefined;
+  const isRosongEmbed =
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("embed") === "1"
+      : false;
+  useRosongProjectBridge(projectId, navigate);
+
+  const appContent = (
+    <div className="h-full w-full bg-background text-text-primary overflow-hidden">
+          <MobileBlocker />
+          {isSharePage ? (
+            <SharePage shareId={params.shareId!} />
+          ) : showWelcome ? (
+            <WelcomeScreen initialTab={initialTab} />
+          ) : (
+            <Suspense fallback={<LoadingSpinner message="正在加载剪辑器..." />}>
+              <EditorInterface />
+            </Suspense>
+          )}
+          <ToastContainer />
+          <ScriptViewDialog
+            isOpen={activeModal === "scriptView"}
+            onClose={closeModal}
+          />
+          <SearchModal isOpen={activeModal === "search"} onClose={closeModal} />
+          {showDialog && availableSaves.length > 0 && (
+            <RecoveryDialog
+              saves={availableSaves}
+              onRecover={async (saveId) => {
+                const success = await recover(saveId);
+                if (success) navigate("editor");
+              }}
+              onDismiss={dismiss}
+              onClearAll={clearAll}
+            />
+          )}
+    </div>
+  );
 
   return (
     <TooltipProvider>
-      <div className="h-screen w-screen bg-background text-text-primary overflow-hidden">
-        <MobileBlocker />
-        {isSharePage ? (
-          <SharePage shareId={params.shareId!} />
-        ) : showWelcome ? (
-          <WelcomeScreen initialTab={initialTab} />
-        ) : (
-          <Suspense fallback={<LoadingSpinner message="Loading editor..." />}>
-            <EditorInterface />
-          </Suspense>
-        )}
-        <ToastContainer />
-        <ScriptViewDialog
-          isOpen={activeModal === "scriptView"}
-          onClose={closeModal}
-        />
-        <SearchModal isOpen={activeModal === "search"} onClose={closeModal} />
-        {showDialog && availableSaves.length > 0 && (
-          <RecoveryDialog
-            saves={availableSaves}
-            onRecover={async (saveId) => {
-              const success = await recover(saveId);
-              if (success) navigate("editor");
-            }}
-            onDismiss={dismiss}
-            onClearAll={clearAll}
-          />
-        )}
-      </div>
+      {projectId && !isSharePage && !isRosongEmbed ? (
+        <RosongShell projectId={projectId}>{appContent}</RosongShell>
+      ) : (
+        appContent
+      )}
     </TooltipProvider>
   );
 }

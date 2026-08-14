@@ -31,13 +31,13 @@ export function MobileBlocker() {
         </div>
 
         <div className="space-y-3">
-          <h1 className="text-5xl font-bold text-text-primary tracking-tight">
-            OpenReel
+          <h1 className="text-5xl font-bold text-text-primary">
+            Rosong Reel
           </h1>
           <div className="flex items-center justify-center gap-2">
             <div className="h-px w-8 bg-primary/50" />
             <p className="text-lg text-text-secondary font-medium">
-              Desktop Only
+              仅支持桌面端
             </p>
             <div className="h-px w-8 bg-primary/50" />
           </div>
@@ -45,21 +45,19 @@ export function MobileBlocker() {
 
         <div className="space-y-4 bg-background-secondary/50 backdrop-blur-sm rounded-xl p-6 border border-border">
           <p className="text-base text-text-primary leading-relaxed">
-            OpenReel is a professional video editor that requires a desktop or
-            laptop computer.
+            Rosong Reel 是专业剪辑工作区，需要在桌面电脑或笔记本电脑上使用。
           </p>
           <p className="text-sm text-text-muted">
-            Please visit this page on your desktop or laptop to start creating
-            amazing videos.
+            请在更大的屏幕上打开此页面，以获得完整的素材区、预览区、检查器和时间线体验。
           </p>
         </div>
 
         <div className="pt-2">
           <a
-            href="https://openreel.video"
+            href="/"
             className="inline-flex items-center gap-2 px-8 py-3 bg-primary hover:bg-primary-hover active:bg-primary-active text-white font-medium rounded-lg transition-all duration-200 shadow-glow hover:shadow-glow-lg transform hover:scale-[1.02] active:scale-[0.98]"
           >
-            Learn More
+            返回首页
           </a>
         </div>
       </div>

@@ -45,15 +45,15 @@ const MAX_TIMELINE_VH = 70;
 // Compact mode: timeline takes most of the height, leaving a small preview.
 const COMPACT_TIMELINE_VH = 80;
 
-const DEFAULT_MEDIA_W = 460;
-const MIN_MEDIA_W = 320;
-const MAX_MEDIA_W = 640;
+const DEFAULT_MEDIA_W = 320;
+const MIN_MEDIA_W = 280;
+const MAX_MEDIA_W = 500;
 
-const DEFAULT_INSPECTOR_W = 360;
+const DEFAULT_INSPECTOR_W = 320;
 const MIN_INSPECTOR_W = 280;
-const MAX_INSPECTOR_W = 560;
+const MAX_INSPECTOR_W = 500;
 
-const MIN_STAGE_W = 380;
+const MIN_STAGE_W = 520;
 const RESIZE_HANDLE = 4;
 
 type ResizeTarget = "timeline" | "media" | "inspector";
@@ -80,7 +80,7 @@ const useAutoSave = () => {
 const useEngineInitialization = () => {
   const { initialize, initialized, initializing, initError } = useEngineStore();
   const [bridgesReady, setBridgesReady] = useState(false);
-  const [initStatus, setInitStatus] = useState("Starting...");
+  const [initStatus, setInitStatus] = useState("正在启动...");
   const [localError, setLocalError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -90,7 +90,7 @@ const useEngineInitialization = () => {
       try {
         const currentState = useEngineStore.getState();
         if (!currentState.initialized && !currentState.initializing) {
-          setInitStatus("Initializing video engine...");
+          setInitStatus("正在初始化视频引擎...");
           await initialize();
         } else if (currentState.initializing) {
           await new Promise<void>((resolve) => {
@@ -108,23 +108,23 @@ const useEngineInitialization = () => {
         const engineState = useEngineStore.getState();
         if (!engineState.initialized) {
           throw new Error(
-            engineState.initError || "Engine initialization failed",
+            engineState.initError || "视频引擎初始化失败",
           );
         }
 
-        setInitStatus("Initializing media bridge...");
+        setInitStatus("正在初始化素材桥接...");
         await initializeMediaBridge();
         if (!isMounted) return;
 
-        setInitStatus("Initializing playback bridge...");
+        setInitStatus("正在初始化播放桥接...");
         await initializePlaybackBridge();
         if (!isMounted) return;
 
-        setInitStatus("Initializing render bridge...");
+        setInitStatus("正在初始化渲染桥接...");
         await initializeRenderBridge();
         if (!isMounted) return;
 
-        setInitStatus("Initializing effects bridge...");
+        setInitStatus("正在初始化特效桥接...");
         const projectState = useProjectStore.getState();
         const { width, height } = projectState.project.settings;
         try {
@@ -137,7 +137,7 @@ const useEngineInitialization = () => {
         }
         if (!isMounted) return;
 
-        setInitStatus("Initializing transition bridge...");
+        setInitStatus("正在初始化转场桥接...");
         try {
           initializeTransitionBridge(width, height);
         } catch (transitionError) {
@@ -153,10 +153,10 @@ const useEngineInitialization = () => {
         console.error("Failed to initialize engines/bridges:", error);
         if (isMounted) {
           setLocalError(
-            error instanceof Error ? error.message : "Unknown error",
+            error instanceof Error ? error.message : "未知错误",
           );
           setInitStatus(
-            `Error: ${error instanceof Error ? error.message : "Unknown error"}`,
+            `错误：${error instanceof Error ? error.message : "未知错误"}`,
           );
         }
       }
@@ -392,7 +392,7 @@ export const EditorInterface: React.FC = () => {
       <div className="w-full h-full bg-bg flex items-center justify-center">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-fg-2 text-sm">Initializing editor…</p>
+          <p className="text-fg-2 text-sm">正在初始化剪辑器...</p>
           <p className="text-fg-muted text-xs mt-2">{initStatus}</p>
           {initError && (
             <p className="text-status-error text-xs mt-2">{initError}</p>
@@ -431,7 +431,7 @@ export const EditorInterface: React.FC = () => {
           className="bg-bg-1 min-w-0 min-h-0 overflow-hidden"
           style={{ gridArea: "media" }}
         >
-          <PanelErrorBoundary name="Media">
+          <PanelErrorBoundary name="媒体">
             <AssetsPanel />
           </PanelErrorBoundary>
         </div>
@@ -446,7 +446,7 @@ export const EditorInterface: React.FC = () => {
           className="bg-stage-bg min-w-0 min-h-0 overflow-hidden"
           style={{ gridArea: "stage" }}
         >
-          <PanelErrorBoundary name="Stage">
+          <PanelErrorBoundary name="预览区">
             <Preview />
           </PanelErrorBoundary>
         </div>
@@ -461,7 +461,7 @@ export const EditorInterface: React.FC = () => {
           className="bg-bg-1 min-w-0 min-h-0 overflow-hidden"
           style={{ gridArea: "inspector" }}
         >
-          <PanelErrorBoundary name="Inspector">
+          <PanelErrorBoundary name="检查器">
             <InspectorPanel />
           </PanelErrorBoundary>
         </div>
@@ -478,7 +478,7 @@ export const EditorInterface: React.FC = () => {
         >
           {panels.audioMixer?.visible && (
             <div className="shrink-0 border-b border-border">
-              <PanelErrorBoundary name="Audio Mixer">
+              <PanelErrorBoundary name="音频混音器">
                 <AudioMixer
                   visible
                   onClose={() => setPanelVisible("audioMixer", false)}
@@ -489,14 +489,14 @@ export const EditorInterface: React.FC = () => {
 
           <div className="flex-1 min-h-0 flex">
             <div className="flex-1 min-w-0 min-h-0">
-              <PanelErrorBoundary name="Timeline">
+              <PanelErrorBoundary name="时间线">
                 <Timeline />
               </PanelErrorBoundary>
             </div>
 
             {keyframeEditorOpen && (
               <div className="shrink-0 min-w-0 border-l border-border">
-                <PanelErrorBoundary name="Keyframe Editor">
+                <PanelErrorBoundary name="关键帧编辑器">
                   <KeyframeEditorPanel
                     clip={selectedClip}
                     onClose={() => setKeyframeEditorOpen(false)}

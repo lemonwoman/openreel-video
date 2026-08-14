@@ -172,9 +172,9 @@ export const TextClipComponent: React.FC<TextClipComponentProps> = ({
             isDragging ? "cursor-grabbing opacity-75" : ""
           } ${
             isSelected
-              ? "ring-2 ring-amber-400 border-amber-400 z-10"
-              : "border-amber-500/30 hover:border-amber-500/60 hover:brightness-110"
-          } bg-amber-500/20 border`}
+              ? "ring-2 ring-violet-400 border-violet-400 z-10"
+              : "border-violet-500/30 hover:border-violet-500/60 hover:brightness-110"
+          } bg-violet-500/20 border`}
           style={{
             transform: `translateX(${left}px)`,
             width: `${Math.max(width, 40)}px`,
@@ -184,30 +184,30 @@ export const TextClipComponent: React.FC<TextClipComponentProps> = ({
         >
           <div
             className={`absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize z-20 flex items-center justify-center transition-opacity ${
-              isSelected ? "opacity-100 bg-amber-400" : "opacity-0 group-hover:opacity-100 hover:bg-amber-400/50"
+              isSelected ? "opacity-100 bg-violet-400" : "opacity-0 group-hover:opacity-100 hover:bg-violet-400/50"
             }`}
             style={{ borderRadius: "6px 0 0 6px" }}
             onMouseDown={(e) => handleTrimStart(e, "left")}
           >
-            {isSelected && <div className="w-0.5 h-3 bg-amber-900/60 rounded-full" />}
+            {isSelected && <div className="w-0.5 h-3 bg-violet-950/60 rounded-full" />}
           </div>
           <div
             className={`absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize z-20 flex items-center justify-center transition-opacity ${
-              isSelected ? "opacity-100 bg-amber-400" : "opacity-0 group-hover:opacity-100 hover:bg-amber-400/50"
+              isSelected ? "opacity-100 bg-violet-400" : "opacity-0 group-hover:opacity-100 hover:bg-violet-400/50"
             }`}
             style={{ borderRadius: "0 6px 6px 0" }}
             onMouseDown={(e) => handleTrimStart(e, "right")}
           >
-            {isSelected && <div className="w-0.5 h-3 bg-amber-900/60 rounded-full" />}
+            {isSelected && <div className="w-0.5 h-3 bg-violet-950/60 rounded-full" />}
           </div>
           <div className="w-full h-full flex items-center gap-1 px-3">
-            <Type size={12} className="text-amber-400 flex-shrink-0" />
-            <span className="text-[10px] font-medium text-amber-200 truncate">
-              {textClip.text || "Text"}
+            <Type size={12} className="text-violet-300 flex-shrink-0" />
+            <span className="text-[10px] font-medium text-violet-100 truncate">
+              {textClip.text || "文本"}
             </span>
           </div>
           {isSelected && (
-            <div className="absolute inset-0 border-2 border-amber-400 rounded-lg pointer-events-none" />
+            <div className="absolute inset-0 border-2 border-violet-400 rounded-lg pointer-events-none" />
           )}
         </div>
       </ContextMenuTrigger>

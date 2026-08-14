@@ -1,22 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ============================================================
-   OpenReel Editor — v2 design tokens (cinematic dark, emerald)
+   Rosong Reel — v2 design tokens (cinematic dark, homepage purple)
    All values are CSS variables. Components use Tailwind utilities
    that map to these via tailwind.config.js.
    ============================================================ */
 @layer base {
   :root {
-    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI",
-      system-ui, sans-serif;
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC",
+      "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     line-height: 1.5;
     font-weight: 400;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
 
     /* density */
     --d-text: 12.5px;
@@ -28,8 +25,8 @@
     --tl-rail: 196px;
 
     /* layout */
-    --media-w: 460px;
-    --inspector-w: 360px;
+    --media-w: 320px;
+    --inspector-w: 320px;
     --topbar-h: 40px;
     --toolnav-h: 64px;
 
@@ -57,25 +54,25 @@
     --shadow-lg: 0 1px 0 oklch(0 0 0 / 0.05), 0 24px 60px oklch(0 0 0 / 0.1);
     --track-bg: oklch(0.95 0.005 240);
     --tl-bg: oklch(0.93 0.005 240);
-    --waveform: oklch(0.72 0.16 162 / 0.55);
+    --waveform: rgb(32 169 206 / 0.55);
     /* preview stage: white in light mode so the area around the monitor
        matches the other white surfaces instead of a grey cinema stage */
     --stage-bg: oklch(1 0 0);
     /* the preview "screen" itself (canvas + letterbox): white in light */
     --screen-bg: oklch(1 0 0);
 
-    /* accent (emerald) */
-    --accent: oklch(0.72 0.16 162);
-    --accent-strong: oklch(0.66 0.18 162);
-    --accent-soft: oklch(0.72 0.16 162 / 0.16);
-    --accent-fg: oklch(0.99 0 0);
-    --accent-glow: oklch(0.72 0.16 162 / 0.4);
+    /* accent (Rosong homepage purple) */
+    --accent: #7c3cff;
+    --accent-strong: #6d28ff;
+    --accent-soft: rgb(109 40 255 / 0.16);
+    --accent-fg: #ffffff;
+    --accent-glow: rgb(124 60 255 / 0.42);
 
     /* clip palette */
-    --c-video: oklch(0.6 0.13 200);
-    --c-text: oklch(0.78 0.13 80);
-    --c-audio: oklch(0.7 0.16 162);
-    --c-music: oklch(0.7 0.14 295);
+    --c-video: #20a9ce;
+    --c-text: #a78bfa;
+    --c-audio: #20a9ce;
+    --c-music: #8b5cf6;
   }
 
   /* dark theme — cinematic, near-black like reference */
@@ -99,16 +96,16 @@
     --shadow-lg: 0 1px 0 oklch(0 0 0 / 0.6), 0 24px 60px oklch(0 0 0 / 0.5);
     --track-bg: oklch(0.12 0.006 240);
     --tl-bg: oklch(0.1 0.005 240);
-    --waveform: oklch(0.78 0.16 162 / 0.85);
+    --waveform: rgb(32 169 206 / 0.85);
     --stage-bg: oklch(0.08 0.004 240);
     /* the preview "screen" itself (canvas + letterbox): black in dark */
     --screen-bg: oklch(0 0 0);
 
-    --accent: oklch(0.72 0.16 162);
-    --accent-strong: oklch(0.66 0.18 162);
-    --accent-soft: oklch(0.72 0.16 162 / 0.16);
-    --accent-fg: oklch(0.99 0 0);
-    --accent-glow: oklch(0.72 0.16 162 / 0.4);
+    --accent: #8b5cf6;
+    --accent-strong: #7c3cff;
+    --accent-soft: rgb(139 92 246 / 0.18);
+    --accent-fg: #ffffff;
+    --accent-glow: rgb(139 92 246 / 0.42);
   }
 
   [data-density="compact"] {
@@ -131,7 +128,7 @@
     --card-foreground: 240 10% 4%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 4%;
-    --primary: 158 64% 52%;
+    --primary: 258 100% 58%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 5% 96%;
     --secondary-foreground: 240 6% 10%;
@@ -142,7 +139,7 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     --input: 240 6% 90%;
-    --ring: 158 64% 52%;
+    --ring: 258 100% 58%;
     --radius: 0.5rem;
   }
 
@@ -154,7 +151,7 @@
     --card-foreground: 0 0% 95%;
     --popover: 220 10% 13%;
     --popover-foreground: 0 0% 95%;
-    --primary: 158 64% 52%;
+    --primary: 258 100% 58%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 8% 18%;
     --secondary-foreground: 0 0% 95%;
@@ -165,7 +162,7 @@
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 95%;
     --input: 220 8% 24%;
-    --ring: 158 64% 52%;
+    --ring: 258 100% 58%;
   }
 
   html,
@@ -177,16 +174,197 @@
   }
 
   body {
-    font-family: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC",
+      "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: var(--d-text);
     color: var(--fg);
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
   }
 
   button { cursor: pointer; }
+}
+
+/* ---------- Rosong host shell ---------- */
+.rosong-openreel-shell {
+  --rosong-purple: #6d28ff;
+  --rosong-purple-2: #7c3cff;
+  --rosong-cyan: #20a9ce;
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  background: #f7f5ff;
+  color: #171827;
+  overflow: hidden;
+}
+
+.rosong-openreel-sidebar {
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(247 245 255 / 0.96)),
+    radial-gradient(circle at 24px 24px, rgb(109 40 255 / 0.13), transparent 160px);
+  border-right: 1px solid rgb(109 40 255 / 0.12);
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.72);
+}
+
+.rosong-openreel-brand {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1d1a33;
+  text-decoration: none;
+}
+
+.rosong-openreel-brand-mark,
+.rosong-openreel-account-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rosong-purple-2), var(--rosong-cyan));
+  box-shadow: 0 12px 24px rgb(109 40 255 / 0.22);
+}
+
+.rosong-openreel-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.rosong-openreel-brand strong,
+.rosong-openreel-account strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.rosong-openreel-brand small,
+.rosong-openreel-account small {
+  display: block;
+  margin-top: 3px;
+  color: #77728d;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.rosong-openreel-nav {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rosong-openreel-nav-link,
+.rosong-openreel-account a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: #4c4861;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.rosong-openreel-nav-link:hover,
+.rosong-openreel-account a:hover {
+  color: var(--rosong-purple);
+  background: rgb(109 40 255 / 0.08);
+}
+
+.rosong-openreel-nav-link.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--rosong-purple-2), var(--rosong-purple));
+  box-shadow: 0 12px 26px rgb(109 40 255 / 0.24);
+}
+
+.rosong-openreel-nav-link.is-active svg {
+  filter: drop-shadow(0 2px 6px rgb(255 255 255 / 0.24));
+}
+
+.rosong-openreel-account {
+  padding: 10px;
+  border: 1px solid rgb(109 40 255 / 0.14);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.72);
+  box-shadow: 0 16px 40px rgb(40 28 90 / 0.08);
+}
+
+.rosong-openreel-account-summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 2px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgb(109 40 255 / 0.12);
+}
+
+.rosong-openreel-account-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rosong-openreel-account a {
+  min-height: 30px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rosong-openreel-main {
+  min-width: 0;
+  min-height: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+@media (max-width: 1180px) {
+  .rosong-openreel-shell {
+    grid-template-columns: 74px minmax(0, 1fr);
+  }
+
+  .rosong-openreel-sidebar {
+    align-items: center;
+    padding: 14px 10px;
+  }
+
+  .rosong-openreel-brand span:not(.rosong-openreel-brand-mark),
+  .rosong-openreel-nav-link span,
+  .rosong-openreel-account-summary span:not(.rosong-openreel-account-avatar),
+  .rosong-openreel-account a {
+    display: none;
+  }
+
+  .rosong-openreel-nav-link {
+    width: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .rosong-openreel-account {
+    padding: 8px;
+  }
 }
 
 /* ---------- helper utility classes (small, layout-only) ---------- */

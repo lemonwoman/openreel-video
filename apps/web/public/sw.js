@@ -13,12 +13,13 @@
 const CACHE_NAME = "openreel-v1";
 const STATIC_CACHE_NAME = "openreel-static-v1";
 const DYNAMIC_CACHE_NAME = "openreel-dynamic-v1";
+const assetUrl = (pathname) => new URL(pathname, self.location.href).toString();
 
 /**
  * Static assets to cache on install
  * These are the core application files needed for offline functionality
  */
-const STATIC_ASSETS = ["/", "/index.html", "/manifest.json"];
+const STATIC_ASSETS = [assetUrl("./"), assetUrl("./index.html"), assetUrl("./manifest.json")];
 
 /**
  * Patterns for assets that should be cached dynamically
@@ -190,7 +191,7 @@ self.addEventListener("fetch", (event) => {
               return cachedResponse;
             }
             // Fall back to index.html for SPA routing
-            return caches.match("/index.html");
+            return caches.match(assetUrl("./index.html"));
           });
         })
     );

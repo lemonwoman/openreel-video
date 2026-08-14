@@ -258,10 +258,18 @@ export function createTrack(
   type: "video" | "audio" | "image",
   name?: string,
 ): Track {
+  const defaultNames: Record<string, string> = {
+    video: "视频轨道",
+    audio: "音频轨道",
+    image: "图片轨道",
+    text: "文本轨道",
+    graphics: "图形轨道",
+  };
+
   return {
     id: `track-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`,
     type,
-    name: name || `${type.charAt(0).toUpperCase() + type.slice(1)} Track`,
+    name: name || defaultNames[type] || "轨道",
     clips: [],
     transitions: [],
     locked: false,
